@@ -1,0 +1,14 @@
+/* Polkit rules for NetMod privileged helper.
+ * Allows administrative users in group 'sudo' to run netmod-tun-helper
+ * without repeated authentication prompts during Connect, Disconnect,
+ * APT/pip proxy toggles, and application exit.
+ */
+polkit.addRule(function(action, subject) {
+    if ((action.id === "org.netmod.tun-helper" ||
+         (action.id === "org.freedesktop.policykit.exec" &&
+          action.lookup("program") === "/usr/local/libexec/netmod-tun-helper")) &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});
+

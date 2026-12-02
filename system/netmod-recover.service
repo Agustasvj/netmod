@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore NetMod Network Configuration on Boot
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/netmod-tun-helper recover
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+

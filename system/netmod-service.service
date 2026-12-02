@@ -1,0 +1,16 @@
+[Unit]
+Description=NetMod Privileged Tunnel and Network Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/netmod-tun-helper daemon
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=netmod
+RuntimeDirectoryMode=0755
+UMask=0007
+
+[Install]
+WantedBy=multi-user.target
+
